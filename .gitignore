@@ -1,0 +1,26 @@
+# Ignore everything by default.
+*
+
+# Keep directories visible so Git can discover allowed files inside them.
+!*/
+
+# Ignore local agent/worktree metadata.
+**/.claude/
+**/.agents/
+**/.codex/
+
+# Track only source code and selected figures/documents.
+!*.py
+!*.pdf
+!*.png
+!*.jpg
+!*.jpeg
+!*.webp
+!README_figures/latex_generated/one_tab_unifiedmethods_standalone.tex
+README_figures/latex_generated/one_tab_unifiedmethods_standalone.pdf
+!WE_derivation_error_report.md
+
+# Keep repository metadata files.
+!.gitignore
+!/README.md
+!/README.txt

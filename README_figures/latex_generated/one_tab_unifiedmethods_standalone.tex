@@ -1,0 +1,187 @@
+% Standalone build file for Table 1 in README.
+%
+% Build:
+%   pdflatex -interaction=nonstopmode -halt-on-error one_tab_unifiedmethods_standalone.tex
+%   pdfcrop one_tab_unifiedmethods_standalone.pdf one_tab_unifiedmethods.pdf
+%   pdftoppm -png -r 180 -singlefile one_tab_unifiedmethods.pdf one_tab_unifiedmethods
+
+\documentclass[11pt,oneside]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{float}
+\usepackage{subfig}
+\usepackage{caption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{comment}
+\usepackage{placeins}
+\usepackage{epstopdf}
+\epstopdfsetup{suffix={}}
+\usepackage{tabularx}
+\usepackage[paperwidth=11in,paperheight=15.5in,margin=0.45in]{geometry}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\captionof{table}{Topics covered in this book, including diffraction-stack modelling and migration, wave-equation migration, least-squares wave-equation migration, first-order Born inversion, high-order truncated Born inversion, full-waveform inversion, nullspace-shuttle, and uncertainty quantification.}
+\begin{tabularx}{\textwidth}{p{0.2\textwidth} Y Y}
+\toprule
+\textbf{Method} & \textbf{Key formula} & \textbf{Interpretation} \\
+\midrule
+
+Ray-based Born/Kirchhoff migration
+&
+\( \mathbf{d}_{\rm sc}=\mathbf{L} \mathbf{r}, \, \mathbf{r}_{\rm mig}=\mathbf{L}^{\dagger}\mathbf{d}_{\rm sc} \)
+&
+Single-scattering migration and high-frequency asymptotics.
+
+\\
+True-amplitude Born/Kirchhoff migration
+&
+\( \mathbf{r}_{\rm mig}= \mathbf{Q}\mathbf{L}^{\dagger} \mathbf{d}_{\rm sc}  \)
+&
+Weighting operator from the diagonal approximation of the Hessian.
+
+\\
+Wave-equation Born/Kirchhoff migration
+&
+\( \mathbf{d}_{\rm sc}=\mathbf{L} \mathbf{r}, \, \mathbf{r}_{\rm mig}=\mathbf{L}^{\dagger}\mathbf{d}_{\rm sc} \)
+&
+Single-scattering migration and wavefield extrapolation.
+
+\\
+Data-domain LSWEM
+&
+\(
+\min
+\frac{1}{2}
+\left\|
+{\mathbf L} \mathbf r-\mathbf d_{\rm sc}
+\right\|_2^2   + \lambda R(\mathbf{r})
+\)
+&
+Data-domain linear inversion for reflectivity.
+
+\\
+Image-domain LSWEM
+&
+\( \min
+\frac{1}{2}
+\|\mathbf{H}_{\rm GN } \mathbf{r}-\mathbf{r}_{\rm mig}\|_2^2   + \lambda R(\mathbf{r})\)
+&
+Image-domain linear inversion for reflectivity.
+
+\\
+First-order Born inversion
+&
+\(
+ \min
+\frac{1}{2}
+\|\mathbf{J}\delta\mathbf{m} - \mathbf{d}_{sc} \|_2^2 + \lambda R(\delta\mathbf{m}) \)
+&
+Single-scattering inversion.
+
+\\
+Second-order truncated Born inversion
+&
+\(
+ \min
+\frac{1}{2}
+\| \mathbf{J}^{1} \delta\mathbf{m} +  \frac{1}{2}\mathbf{J}^{2}(\delta\mathbf{m}, \delta\mathbf{m})
+- \mathbf{d}_{sc} \|_2^2 + \lambda R(\delta\mathbf{m})
+ \)
+&
+Single- and double-scattering inversion.
+
+\\
+High-order truncated Born inversion
+&
+\( \mathbf{d}_{\rm sc} \approx \sum_{n=1}^{N}\mathbf{d}_{n}(\delta\mathbf{m}) \)
+&
+Multiple scattering inversion for model perturbation.
+
+\\
+Vector-reflectivity inversion
+&
+\(\mathbf{R}_p = \frac{1}{2} \frac{\nabla I_p}{I_p}\),
+\(\mathbf{R}_s = \frac{1}{2} \frac{\nabla I_s}{I_s}\)
+&
+Imaging of multiple scattering for reflectors.
+
+\\
+Gradient-based FWI
+&
+\( \mathbf{g}
+=
+\mathbf{J}^{\dagger}
+[\mathbf{G}(\mathbf{m})-\mathbf{d}_{obs}] \)
+&
+Single-scattering and Born approximation.
+
+\\
+Truncated-Newton FWI
+&
+\( \mathbf{H}\delta\mathbf{m}=-\mathbf{g},
+\quad
+\mathbf{H}
+=
+\mathbf{J}^{1\dagger}\mathbf{J}^1
++
+\mathbf{J}^{2 \dagger}\mathbf{d}_{res} \)
+&
+Double-scattering and second-order Fr\'echet derivatives.
+
+\\
+Uncertainty quantification
+&
+\(
+\mathbf C_{\mathrm{post}}
+=
+\left(
+\mathbf J^{\dagger}
+\mathbf C_{\mathrm d}^{-1}
+\mathbf J
++
+\mathbf C_{\mathrm{prior}}^{-1}
+\right)^{-1}
+\)
+&
+Posterior variance of the inverted model.
+
+\\
+Nullspace-shuttle
+&
+\(
+\mathbf{J}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^T,
+\mathbf{m}_{\text{ns}}
+=
+\mathbf{m}_{\text{inv}} + \alpha  \left(\mathbf{I}-\mathbf{V}_k\mathbf{V}_k^{T}\right) \Delta\mathbf{m}
+\)
+&
+Explore the effective nullspace of the Fr\'echet kernel.
+\\
+
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
