@@ -50,9 +50,26 @@
 
 Ray-based Born/Kirchhoff migration
 &
-\( \mathbf{d}_{\rm sc}=\mathbf{L} \mathbf{r}, \, \mathbf{r}_{\rm mig}=\mathbf{L}^{\dagger}\mathbf{d}_{\rm sc} \)
+\(  \mathbf{r}_{\rm mig}=\mathbf{L}^{\dagger}\mathbf{d}_{\rm sc} \)
 &
 Single-scattering migration and high-frequency asymptotics.
+
+\\
+Resolution analysis
+&
+\( 
+\mathbf{R}_{\lambda}
+\dot{=}
+\left(
+\mathbf{L}^{T}\mathbf{L}
++
+\lambda \mathbf{I}
+\right)^{-1}
+\mathbf{L}^{T}\mathbf{L}
+\)
+&
+Resolution of inversion
+
 
 \\
 True-amplitude Born/Kirchhoff migration
@@ -61,12 +78,16 @@ True-amplitude Born/Kirchhoff migration
 &
 Weighting operator from the diagonal approximation of the Hessian.
 
+
+
 \\
 Wave-equation Born/Kirchhoff migration
 &
-\( \mathbf{d}_{\rm sc}=\mathbf{L} \mathbf{r}, \, \mathbf{r}_{\rm mig}=\mathbf{L}^{\dagger}\mathbf{d}_{\rm sc} \)
+\(  \mathbf{r}_{\rm mig}=\mathbf{L}^{\dagger}\mathbf{d}_{\rm sc} \)
 &
 Single-scattering migration and wavefield extrapolation.
+
+
 
 \\
 Data-domain LSWEM
@@ -81,14 +102,18 @@ Data-domain LSWEM
 &
 Data-domain linear inversion for reflectivity.
 
+
+
 \\
 Image-domain LSWEM
 &
 \( \min
 \frac{1}{2}
-\|\mathbf{H}_{\rm GN } \mathbf{r}-\mathbf{r}_{\rm mig}\|_2^2   + \lambda R(\mathbf{r})\)
+\|\mathbf{H}_{\rm app } \mathbf{r}-\mathbf{r}_{\rm mig}\|_2^2   + \lambda R(\mathbf{r})\)
 &
 Image-domain linear inversion for reflectivity.
+
+
 
 \\
 First-order Born inversion
@@ -99,6 +124,7 @@ First-order Born inversion
 \|\mathbf{J}\delta\mathbf{m} - \mathbf{d}_{sc} \|_2^2 + \lambda R(\delta\mathbf{m}) \)
 &
 Single-scattering inversion.
+
 
 \\
 Second-order truncated Born inversion
@@ -112,20 +138,27 @@ Second-order truncated Born inversion
 &
 Single- and double-scattering inversion.
 
+
+
 \\
 High-order truncated Born inversion
 &
 \( \mathbf{d}_{\rm sc} \approx \sum_{n=1}^{N}\mathbf{d}_{n}(\delta\mathbf{m}) \)
 &
-Multiple scattering inversion for model perturbation.
+Multiple scattering inversion for model perturbation. 
+
+
 
 \\
-Vector-reflectivity inversion
+Vector-reflectivity inversion 
 &
-\(\mathbf{R}_p = \frac{1}{2} \frac{\nabla I_p}{I_p}\),
-\(\mathbf{R}_s = \frac{1}{2} \frac{\nabla I_s}{I_s}\)
+$\mathbf{R}_p = \frac{1}{2} \frac{\nabla I_p}{I_p}$
+,
+$\mathbf{R}_s = \frac{1}{2} \frac{\nabla I_s}{I_s}$
 &
-Imaging of multiple scattering for reflectors.
+Imaging of multiple scattering for reflectors.  
+
+
 
 \\
 Gradient-based FWI
@@ -135,13 +168,15 @@ Gradient-based FWI
 \mathbf{J}^{\dagger}
 [\mathbf{G}(\mathbf{m})-\mathbf{d}_{obs}] \)
 &
-Single-scattering and Born approximation.
+Single-scattering and Born approximation. 
+
+
 
 \\
 Truncated-Newton FWI
 &
-\( \mathbf{H}\delta\mathbf{m}=-\mathbf{g},
-\quad
+\( \mathbf{H}\delta\mathbf{m}=-\mathbf{g}, 
+\quad 
 \mathbf{H}
 =
 \mathbf{J}^{1\dagger}\mathbf{J}^1
@@ -150,10 +185,12 @@ Truncated-Newton FWI
 &
 Double-scattering and second-order Fr\'echet derivatives.
 
+
+
 \\
 Uncertainty quantification
 &
-\(
+\( 
 \mathbf C_{\mathrm{post}}
 =
 \left(
@@ -170,14 +207,14 @@ Posterior variance of the inverted model.
 \\
 Nullspace-shuttle
 &
-\(
-\mathbf{J}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^T,
+\( 
+\mathbf{J}=\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^T,  
 \mathbf{m}_{\text{ns}}
 =
-\mathbf{m}_{\text{inv}} + \alpha  \left(\mathbf{I}-\mathbf{V}_k\mathbf{V}_k^{T}\right) \Delta\mathbf{m}
+\mathbf{m}_{\rm inv} + \alpha  \left(\mathbf{I}-\mathbf{V}_p\mathbf{V}_p^{T}\right) \Delta\mathbf{m}
 \)
 &
-Explore the effective nullspace of the Fr\'echet kernel.
+Explore the effective nullspace of the Fr\'echet kernel. 
 \\
 
 \bottomrule
