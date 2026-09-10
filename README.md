@@ -250,7 +250,8 @@ Some computational examples are heavier and may require locally generated binary
 ### `six:fig:efwi_vs_models`
 
 <p align="center">
-  <img src="README_figures/latex_generated/six_fig_efwi_vs_models.png" width="88%">
+  <img src="README_figures/latex_generated/six_fig_efwi_vs_models_part1.png" width="88%">
+  <img src="README_figures/latex_generated/six_fig_efwi_vs_models_part2.png" width="88%">
 </p>
 <h3 align="center"><strong>six:fig:efwi_vs_models.</strong> Comparison of V_s models: (a) true model, (b) initial model, (c) elastic FWI inversion result.</h3>
 
@@ -308,7 +309,8 @@ Some computational examples are heavier and may require locally generated binary
 ### `nine:fig:inv`
 
 <p align="center">
-  <img src="README_figures/latex_generated/nine_fig_inv.png" width="88%">
+  <img src="README_figures/latex_generated/nine_fig_inv_part1.png" width="88%">
+  <img src="README_figures/latex_generated/nine_fig_inv_part2.png" width="88%">
 </p>
 <h3 align="center"><strong>nine:fig:inv.</strong> (a) RTM image and (b) image-domain LSWEM</h3>
 
